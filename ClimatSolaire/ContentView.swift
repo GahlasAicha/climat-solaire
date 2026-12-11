@@ -8,17 +8,19 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(AppState.self) private var appState
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 16) {
+            Text(appState.selectedPlace?.name ?? "Aucun lieu choisi")
+            Button("Choisir Orléans (test)") {
+                appState.selectedPlace = Place(name: "Orléans", latitude: 47.9, longitude: 1.9)
+            }
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView().environment(AppState())
 }

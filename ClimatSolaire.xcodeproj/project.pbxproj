@@ -10,9 +10,20 @@
 		3B9DEA8B30C468CC0055394B /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3B9DEA8A30C468CC0055394B /* .gitignore */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3B9DEAA630C48C520055394B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3B9DEA6430C324D40055394B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3B9DEA6B30C324D40055394B;
+			remoteInfo = ClimatSolaire;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		3B9DEA6C30C324D40055394B /* ClimatSolaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClimatSolaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B9DEA8A30C468CC0055394B /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		3B9DEAA230C48C520055394B /* ClimatSolaireTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClimatSolaireTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -21,10 +32,20 @@
 			path = ClimatSolaire;
 			sourceTree = "<group>";
 		};
+		3B9DEAA330C48C520055394B /* ClimatSolaireTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ClimatSolaireTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		3B9DEA6930C324D40055394B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		3B9DEA9F30C48C520055394B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 			);
@@ -37,6 +58,7 @@
 			children = (
 				3B9DEA8A30C468CC0055394B /* .gitignore */,
 				3B9DEA6E30C324D40055394B /* ClimatSolaire */,
+				3B9DEAA330C48C520055394B /* ClimatSolaireTests */,
 				3B9DEA6D30C324D40055394B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -45,6 +67,7 @@
 			isa = PBXGroup;
 			children = (
 				3B9DEA6C30C324D40055394B /* ClimatSolaire.app */,
+				3B9DEAA230C48C520055394B /* ClimatSolaireTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +93,27 @@
 			productReference = 3B9DEA6C30C324D40055394B /* ClimatSolaire.app */;
 			productType = "com.apple.product-type.application";
 		};
+		3B9DEAA130C48C520055394B /* ClimatSolaireTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3B9DEAA830C48C520055394B /* Build configuration list for PBXNativeTarget "ClimatSolaireTests" */;
+			buildPhases = (
+				3B9DEA9E30C48C520055394B /* Sources */,
+				3B9DEA9F30C48C520055394B /* Frameworks */,
+				3B9DEAA030C48C520055394B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B9DEAA730C48C520055394B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3B9DEAA330C48C520055394B /* ClimatSolaireTests */,
+			);
+			name = ClimatSolaireTests;
+			productName = ClimatSolaireTests;
+			productReference = 3B9DEAA230C48C520055394B /* ClimatSolaireTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +126,10 @@
 				TargetAttributes = {
 					3B9DEA6B30C324D40055394B = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					3B9DEAA130C48C520055394B = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 3B9DEA6B30C324D40055394B;
 					};
 				};
 			};
@@ -100,6 +148,7 @@
 			projectRoot = "";
 			targets = (
 				3B9DEA6B30C324D40055394B /* ClimatSolaire */,
+				3B9DEAA130C48C520055394B /* ClimatSolaireTests */,
 			);
 		};
 /* End PBXProject section */
@@ -111,6 +160,11 @@
 				3B9DEA8B30C468CC0055394B /* .gitignore in Resources */,
 			);
 		};
+		3B9DEAA030C48C520055394B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -119,7 +173,20 @@
 			files = (
 			);
 		};
+		3B9DEA9E30C48C520055394B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3B9DEAA730C48C520055394B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3B9DEA6B30C324D40055394B /* ClimatSolaire */;
+			targetProxy = 3B9DEAA630C48C520055394B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3B9DEA7530C324D50055394B /* Debug configuration for PBXProject "ClimatSolaire" */ = {
@@ -305,6 +372,48 @@
 			};
 			name = Release;
 		};
+		3B9DEAA930C48C520055394B /* Debug configuration for PBXNativeTarget "ClimatSolaireTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = univOrleans.fr.ClimatSolaireTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClimatSolaire.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ClimatSolaire";
+			};
+			name = Debug;
+		};
+		3B9DEAAA30C48C520055394B /* Release configuration for PBXNativeTarget "ClimatSolaireTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = univOrleans.fr.ClimatSolaireTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClimatSolaire.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ClimatSolaire";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -321,6 +430,14 @@
 			buildConfigurations = (
 				3B9DEA7830C324D50055394B /* Debug configuration for PBXNativeTarget "ClimatSolaire" */,
 				3B9DEA7930C324D50055394B /* Release configuration for PBXNativeTarget "ClimatSolaire" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3B9DEAA830C48C520055394B /* Build configuration list for PBXNativeTarget "ClimatSolaireTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B9DEAA930C48C520055394B /* Debug configuration for PBXNativeTarget "ClimatSolaireTests" */,
+				3B9DEAAA30C48C520055394B /* Release configuration for PBXNativeTarget "ClimatSolaireTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
