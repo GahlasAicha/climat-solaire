@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 /// Un lieu choisi par l'utilisateur "recherche, appui long sur la carte, GPS ou favori".
-struct Place: Codable, Identifiable, Hashable {
+struct Location: Codable, Identifiable, Hashable {
     var id = UUID()
     var name: String
     var latitude: Double

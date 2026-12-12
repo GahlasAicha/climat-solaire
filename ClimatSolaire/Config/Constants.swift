@@ -1,0 +1,36 @@
+//
+//  Constants.swift
+//  ClimatSolaire
+//
+//  Created by tplocal on 12/12/2026.
+//
+
+
+import Foundation
+
+enum Constants {
+    // Production solaire
+    /// Ratio de performance : pertes onduleur, câbles, température, poussière.
+    static let performanceRatio = 0.80
+    /// Rendement d'un module : 1 m² de panneau ≈ 0,20 kWc.
+    static let moduleEfficiency = 0.20
+    /// NASA POWER donne l'irradiation sur surface HORIZONTALE : un toit incliné reçoit plus.
+    /// Hypothèse à valider en comparant avec PVGIS.
+    static let tiltCorrectionFactor = 1.10
+    /// Perte de production des panneaux par an.
+    static let annualDegradation = 0.005
+
+    // Économie
+    /// Prix moyen constaté en 2026 pour une installation résidentielle
+    static let installationPricePerKWc = 2_500.0
+    /// À REMPLACER par la valeur de l'arrêté en vigueur (photovoltaique.info) + date.
+    static let feedInTariff = 0.04
+    static let defaultSelfConsumption = 0.5
+    static let defaultElectricityInflation = 0.02
+    static let simulationYears = 30
+    static let creReferencePowerKVA = 6
+
+    // Réseau
+    static let userAgent = "ClimatSolaire-M2Orleans/1.0 (https://github.com/GahlasAicha)"
+}
+
