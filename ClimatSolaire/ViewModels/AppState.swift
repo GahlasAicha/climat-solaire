@@ -11,8 +11,8 @@ import Observation
 /// État global partagé : lieu choisi + favoris.
 @Observable
 final class AppState {
-    var selectedPlace: Place?
-    var favorites: [Place] = [] {
+    var selectedPlace: Location?
+    var favorites: [Location] = [] {
         didSet { saveFavorites() }
     }
 
@@ -22,20 +22,20 @@ final class AppState {
         loadFavorites()
     }
 
-    func isFavorite(_ place: Place) -> Bool {
+    func isFavorite(_ place: Location) -> Bool {
         favorites.contains { samePlace($0, place) }
     }
 
-    func addFavorite(_ place: Place) {
+    func addFavorite(_ place: Location) {
         guard !isFavorite(place) else { return }
         favorites.append(place)
     }
 
-    func removeFavorite(_ place: Place) {
+    func removeFavorite(_ place: Location) {
         favorites.removeAll { samePlace($0, place) }
     }
 
-    func toggleFavorite(_ place: Place) {
+    func toggleFavorite(_ place: Location) {
         isFavorite(place) ? removeFavorite(place) : addFavorite(place)
     }
 
@@ -48,13 +48,13 @@ final class AppState {
 
     private func loadFavorites() {
         guard let data = UserDefaults.standard.data(forKey: favoritesKey),
-              let places = try? JSONDecoder().decode([Place].self, from: data)
+              let places = try? JSONDecoder().decode([Location].self, from: data)
         else { return }
         favorites = places
     }
 
     /// Deux lieux sont "les mêmes" s'ils sont à moins d'environ 100 m.
-    private func samePlace(_ a: Place, _ b: Place) -> Bool {
+    private func samePlace(_ a: Location, _ b: Location) -> Bool {
         abs(a.latitude - b.latitude) < 0.001 && abs(a.longitude - b.longitude) < 0.001
     }
 }
