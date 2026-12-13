@@ -31,6 +31,6 @@ enum Constants {
     static let creReferencePowerKVA = 6
 
     // Réseau
-    static let userAgent = "ClimatSolaire-M2Orleans/1.0 (https://github.com/GahlasAicha)"
+    static let userAgent = "ClimatSolaire-M2Orleans/1.0 (https://github.com/GahlasAicha/climat-solaire.git)"
 }
 
