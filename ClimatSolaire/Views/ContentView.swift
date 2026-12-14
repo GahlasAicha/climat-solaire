@@ -11,7 +11,16 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState   // état partagé (lieu + favoris)
     @State private var selectedTab: GaletTab = .climat  // onglet affiché
     @State private var showPlaces = false               // feuille « Lieux »
-    @State private var solarVM = ContentView.makeSolarViewModel()
+    @State private var solarVM: SolarViewModel
+    @State private var budgetVM: BudgetViewModel
+
+    /// Crée les view models partagés : Budget réutilise la production calculée par Soleil.
+    init() {
+            let solar = SolarViewModel(service: NASAPowerService(client: URLSessionClient()))
+            let cre = CREService(resourceID: "c13d05e5-9e55-4d03-bf7e-042a2ade7e49")  // CRE option Base (data.gouv.fr), à déplacer dans Constants
+            _solarVM = State(initialValue: solar)
+            _budgetVM = State(initialValue: BudgetViewModel(cre: cre, solar: solar))
+        }
     var body: some View {
         TabView(selection: $selectedTab) {
             ForEach(GaletTab.allCases) { tab in
@@ -44,11 +53,7 @@ struct ContentView: View {
             TemporaryPlacesSheet()   // remplacé plus tard par PlacesView
         }
     }
-    /// Crée le view model Soleil avec le service NASA POWER (partagé avec l'écran Budget).
-    private static func makeSolarViewModel() -> SolarViewModel {
-        let service = NASAPowerService(client: URLSessionClient())
-        return SolarViewModel(service: service)
-    }
+    
 
     // Écran affiché pour chaque onglet
     @ViewBuilder
@@ -64,7 +69,7 @@ struct ContentView: View {
             switch tab {
             case .climat: ClimatView(onChoosePlace: { showPlaces = true })
             case .soleil: SoleilView(viewModel: solarVM, onChoosePlace: { showPlaces = true })
-            case .budget: ComingSoon(tab: tab)
+            case .budget: BudgetView(viewModel: budgetVM, onChoosePlace: { showPlaces = true })
             case .feux:   ComingSoon(tab: tab)
             }
         }
