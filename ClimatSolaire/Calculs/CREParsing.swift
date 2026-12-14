@@ -71,7 +71,7 @@ enum CREParsing {
     
     static func nextLink(in data: Data) -> URL? {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let links = root["link"] as? [String: Any],
+              let links = root["links"] as? [String: Any],
               let next = links["next"] as? String else { return nil }
         return URL(string: next)
     }
