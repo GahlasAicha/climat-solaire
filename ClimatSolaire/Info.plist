@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>votre position sert a choisir automatiquement le lieu etudier </string>
 	<key>FIRMS_MAP_KEY</key>
 	<string>$(FIRMS_MAP_KEY)</string>
 </dict>
