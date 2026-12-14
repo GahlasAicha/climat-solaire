@@ -50,7 +50,7 @@ struct ContentView: View {
         }
         // Feuille « Lieux et favoris » ouverte par ☰ ou par la puce du lieu
         .sheet(isPresented: $showPlaces) {
-            TemporaryPlacesSheet()   // remplacé plus tard par PlacesView
+            PlacesView()
         }
     }
     
@@ -97,35 +97,6 @@ private struct ComingSoon: View {
     }
 }
 
-/// Feuille de test : choisir un lieu dans une petite liste.
-private struct TemporaryPlacesSheet: View {
-    @Environment(AppState.self) private var appState
-    @Environment(\.dismiss) private var dismiss
-
-    private let testPlaces = [
-        Location(name: "Orléans",   latitude: 47.90, longitude: 1.91),
-        Location(name: "Marseille", latitude: 43.30, longitude: 5.37),
-        Location(name: "Ajaccio",   latitude: 41.93, longitude: 8.74)
-    ]
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Text("Lieux (test)").font(.galetTitle).foregroundStyle(Galet.ink)
-            ForEach(testPlaces) { place in
-                Button(place.name) {
-                    appState.selectedPlace = place
-                    dismiss()
-                }
-                .buttonStyle(.clay)
-                .frame(maxWidth: .infinity)
-            }
-            Spacer()
-        }
-        .padding(GaletMetrics.screenPadding)
-        .padding(.top, 20)
-        .background(Galet.background)
-    }
-}
 
 #Preview {
     ContentView().environment(AppState())
