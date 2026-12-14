@@ -11,7 +11,7 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState   // état partagé (lieu + favoris)
     @State private var selectedTab: GaletTab = .climat  // onglet affiché
     @State private var showPlaces = false               // feuille « Lieux »
-
+    @State private var solarVM = ContentView.makeSolarViewModel()
     var body: some View {
         TabView(selection: $selectedTab) {
             ForEach(GaletTab.allCases) { tab in
@@ -31,6 +31,9 @@ struct ContentView: View {
                 .padding(.bottom, 6)
                 .background(Galet.background)
         }
+        .task(id: appState.selectedPlace) {
+            await solarVM.load(for: appState.selectedPlace)
+        }
         // Barre d'onglets collée en bas
         .safeAreaInset(edge: .bottom) {
             GaletTabBar(selection: $selectedTab)
@@ -40,6 +43,11 @@ struct ContentView: View {
         .sheet(isPresented: $showPlaces) {
             TemporaryPlacesSheet()   // remplacé plus tard par PlacesView
         }
+    }
+    /// Crée le view model Soleil avec le service NASA POWER (partagé avec l'écran Budget).
+    private static func makeSolarViewModel() -> SolarViewModel {
+        let service = NASAPowerService(client: URLSessionClient())
+        return SolarViewModel(service: service)
     }
 
     // Écran affiché pour chaque onglet
@@ -55,7 +63,7 @@ struct ContentView: View {
             // chaque cas sera remplacé par le vrai écran (ClimatView…)
             switch tab {
             case .climat: ClimatView(onChoosePlace: { showPlaces = true })
-            case .soleil: ComingSoon(tab: tab)
+            case .soleil: SoleilView(viewModel: solarVM, onChoosePlace: { showPlaces = true })
             case .budget: ComingSoon(tab: tab)
             case .feux:   ComingSoon(tab: tab)
             }
