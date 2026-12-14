@@ -93,6 +93,19 @@ struct GaletMessageCard: View {
     }
 }
 
+// pot avce l'etat de back end (loadstateapp)
+extension LoadStateapp{
+    // convertit  l'etat d'un view model dun back end en etat d'ecran galet
+    func galet (hasPlace: Bool) -> LoadState<Value>{
+        guard hasPlace else {return .noPlace }
+        switch self {
+        case .idle , .loading : return  .loading
+        case .loaded(let v): return .loaded(v)
+        case .failed(let e): return .failed(e.errorDescription ?? "une erreur est servenue ")
+        }
+    }
+}
+
 // Aperçu : les 4 états
 
 #Preview("Les états d'un écran") {

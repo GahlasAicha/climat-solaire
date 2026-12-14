@@ -54,7 +54,7 @@ struct ContentView: View {
         } else {
             // chaque cas sera remplacé par le vrai écran (ClimatView…)
             switch tab {
-            case .climat: ComingSoon(tab: tab)
+            case .climat: ClimatView(onChoosePlace: { showPlaces = true })
             case .soleil: ComingSoon(tab: tab)
             case .budget: ComingSoon(tab: tab)
             case .feux:   ComingSoon(tab: tab)
