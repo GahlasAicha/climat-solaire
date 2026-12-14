@@ -64,7 +64,7 @@ enum CREParsing {
     private static func number(_ v: Any?) -> Double? {
         switch v {
         case let n as NSNumber: n.doubleValue
-        case let s as String:   parseDecimal(s)
+        case let s as String:   parseDecimal(text: s)
         default: nil
         }
     }

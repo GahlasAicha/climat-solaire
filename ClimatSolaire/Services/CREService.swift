@@ -40,5 +40,6 @@ struct CREService: Sendable {
                 url = CREParsing.nextLink(in: data)
                 pages += 1
             }
+        return rows
     }
 }
