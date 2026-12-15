@@ -6,11 +6,6 @@
 	objectVersion = 110;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		3B9DEA8B30C468CC0055394B /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3B9DEA8A30C468CC0055394B /* .gitignore */; };
-		3B9DEB1630CE9FB20055394B /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 3B9DEB1530CE9F870055394B /* Secrets.xcconfig */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		3B9DEAA630C48C520055394B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -26,11 +21,25 @@
 		3B9DEA8A30C468CC0055394B /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		3B9DEAA230C48C520055394B /* ClimatSolaireTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClimatSolaireTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B9DEB1530CE9F870055394B /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		3B9DEB1D30CEEBF50055394B /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3B9DEB2330CEF0F40055394B /* Exceptions for "ClimatSolaire" folder in "ClimatSolaire" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3B9DEA6B30C324D40055394B /* ClimatSolaire */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3B9DEA6E30C324D40055394B /* ClimatSolaire */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3B9DEB2330CEF0F40055394B /* Exceptions for "ClimatSolaire" folder in "ClimatSolaire" target */,
+			);
 			path = ClimatSolaire;
 			sourceTree = "<group>";
 		};
@@ -58,6 +67,7 @@
 		3B9DEA6330C324D40055394B = {
 			isa = PBXGroup;
 			children = (
+				3B9DEB1D30CEEBF50055394B /* Secrets.example.xcconfig */,
 				3B9DEB1530CE9F870055394B /* Secrets.xcconfig */,
 				3B9DEA8A30C468CC0055394B /* .gitignore */,
 				3B9DEA6E30C324D40055394B /* ClimatSolaire */,
@@ -123,7 +133,7 @@
 		3B9DEA6430C324D40055394B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
+				BuildIndependentTargetsInParallel = NO;
 				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
@@ -160,8 +170,6 @@
 		3B9DEA6A30C324D40055394B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				3B9DEA8B30C468CC0055394B /* .gitignore in Resources */,
-				3B9DEB1630CE9FB20055394B /* Secrets.xcconfig in Resources */,
 			);
 		};
 		3B9DEAA030C48C520055394B /* Resources */ = {
@@ -195,6 +203,7 @@
 /* Begin XCBuildConfiguration section */
 		3B9DEA7530C324D50055394B /* Debug configuration for PBXProject "ClimatSolaire" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B9DEB1530CE9F870055394B /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -258,6 +267,7 @@
 		};
 		3B9DEA7630C324D50055394B /* Release configuration for PBXProject "ClimatSolaire" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B9DEB1530CE9F870055394B /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -321,6 +331,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClimatSolaire/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -353,6 +364,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClimatSolaire/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
