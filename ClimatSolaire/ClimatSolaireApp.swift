@@ -15,6 +15,7 @@ struct ClimatSolaireApp: App {
         WindowGroup {
             ContentView()
                 .environment(appState)
+                .preferredColorScheme(.light)
         }
     }
 }

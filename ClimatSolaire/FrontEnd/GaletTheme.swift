@@ -88,10 +88,11 @@ extension Font {
     }
 
     static let galetHero     = galet(72, .black)  // le gros chiffre d'un écran
-    static let galetTitle    = galet(30, .black)  // titre d'écran
-    static let galetHeadline = galet(18, .heavy)
-    static let galetBody     = galet(15, .bold)
-    static let galetCaption  = galet(12, .heavy)
+    // polices ells grandissent avec un reglage automatique
+    static let galetTitle    = Font.system(.title,       design: .rounded, weight: .black)  // titre d'écran (28 pt par défaut)
+        static let galetHeadline = Font.system(.headline,    design: .rounded, weight: .heavy)  // 17 pt
+        static let galetBody     = Font.system(.subheadline, design: .rounded, weight: .bold)   // 15 pt
+        static let galetCaption  = Font.system(.caption,     design: .rounded, weight: .heavy) 
 }
 
 // MARK: - Espacements et rayons
