@@ -11,6 +11,7 @@ import MapKit
 struct FeuxView: View {
     @Environment(AppState.self) private var appState
     @State private var viewModel = FiresViewModel()
+    @State private var mapPosition : MapCameraPosition = .automatic // camera de ka carte , piloter par l'etat
     var onChoosePlace: () -> Void = {}
 
     /// Rayons proposés autour du lieu.
@@ -44,6 +45,7 @@ struct FeuxView: View {
             }
             .padding(GaletMetrics.screenPadding)
         }
+        .refreshable {await viewModel.load(for: appState.selectedPlace)}
         .task(id: appState.selectedPlace) {
             await viewModel.load(for: appState.selectedPlace)
         }
@@ -120,9 +122,6 @@ struct FeuxView: View {
     /// Carte : le lieu, le rectangle interrogé et un petit cercle par détection.
     private func mapCard(_ data: FireData) -> some View {
         let box = data.box
-        let region = MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: (box.north + box.south) / 2, longitude: (box.east + box.west) / 2),
-            span: MKCoordinateSpan(latitudeDelta: (box.north - box.south) * 1.15, longitudeDelta: (box.east - box.west) * 1.15))
         let corners = [
             CLLocationCoordinate2D(latitude: box.north, longitude: box.west),
             CLLocationCoordinate2D(latitude: box.north, longitude: box.east),
@@ -133,7 +132,7 @@ struct FeuxView: View {
         let shown = data.detections.prefix(maxPointsOnMap)
 
         return VStack(alignment: .leading, spacing: 8) {
-            Map(initialPosition: .region(region)) {
+            Map(position: $mapPosition) {
                 MapPolyline(coordinates: corners)
                     .stroke(Galet.ink.opacity(0.5), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
                 ForEach(Array(shown.enumerated()), id: \.offset) { item in
@@ -146,7 +145,10 @@ struct FeuxView: View {
                     Marker(place.name, coordinate: place.coordinate).tint(Galet.accent)
                 }
             }
-            .id(box.apiString)        // recentre la carte quand le lieu ou le rayon change
+            .mapControls{MapCompass();MapScaleView()}
+            .onChange(of: box.apiString){
+                withAnimation(.smooth){mapPosition = .automatic }
+            }
             .frame(height: 280)
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
