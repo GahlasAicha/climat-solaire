@@ -1,8 +1,11 @@
 # Climat et énergie solaire
 
-Application iOS réalisée en SwiftUI pour le module Développement Nomade Natif 
+Application iOS réalisée en SwiftUI pour le module Développement Nomade Natif (Master 2, Université d'Orléans).
+
 Binôme : Aïcha GAHLAS (interface : écrans, view models, design) et Fatima AISSAT (back-end : services, calculs, tests).
+
 Dépôt Git : https://github.com/GahlasAicha/climat-solaire
+
 L'application répond à quatre questions pour un lieu choisi :
 - Climat : de combien le lieu s'est-il réchauffé depuis 1981 ? (NASA POWER, T2M)
 - Soleil : combien produiraient des panneaux solaires sur un toit ? (NASA POWER, ALLSKY_SFC_SW_DWN)
@@ -12,6 +15,7 @@ L'application répond à quatre questions pour un lieu choisi :
 ## 1. Framework et versions
 
 - Framework : SwiftUI
+- Xcode : 27.0 (build 27A266a)
 - iOS minimum : 17.0 (pour @Observable, Swift Charts et MapReader)
 - Testé sur le simulateur iPhone 18 Pro (iOS 27)
 - Pas de bibliothèque externe, seulement les frameworks Apple : SwiftUI, Charts, MapKit, CoreLocation, Observation, Swift Testing.
