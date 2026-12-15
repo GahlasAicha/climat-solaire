@@ -15,6 +15,7 @@ struct PlacesView: View {
     @State private var viewModel = PlacesViewModel()
     @State private var location = LocationManager()
     @State private var waitingForGPS = false
+    @FocusState private var searchFocused:Bool
     @State private var camera: MapCameraPosition = .region(
         MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 46.6, longitude: 2.4),
                            span: MKCoordinateSpan(latitudeDelta: 9, longitudeDelta: 9)))   // la France
@@ -34,6 +35,7 @@ struct PlacesView: View {
             .padding(GaletMetrics.screenPadding)
         }
         .background(Galet.background)
+        .scrollDismissesKeyboard(.interactively)
         .onAppear(perform: centerOnSelectedPlace)
         // Quand le GPS donne une position (après autorisation), on la choisit.
         .onChange(of: location.lastLocation) { _, newLocation in
@@ -71,7 +73,11 @@ struct PlacesView: View {
                     .foregroundStyle(Galet.ink)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
-                    .onSubmit { Task { await viewModel.search() } }   // touche « Rechercher » du clavier
+                    .focused($searchFocused)
+                    .onSubmit {                                        // touche « Rechercher » du clavier
+                        searchFocused = false                          // ferme le clavier
+                        Task { await viewModel.search() }
+                    }
             }
             .padding(.horizontal, 16)
             .frame(height: 54)
@@ -131,11 +137,23 @@ struct PlacesView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.clay)
-
-            // Gestion du refus (§3.1)
+            
+            // Gestion du refus
             if location.authorization == .denied || location.authorization == .restricted {
-                Text("Localisation refusée. Vous pouvez l'autoriser dans Réglages › Confidentialité › Service de localisation, ou choisir un lieu par la recherche ou la carte.")
+                Text("Localisation refusée. Vous pouvez l'autoriser dans les Réglages, ou choisir un lieu par la recherche ou la carte.")
                     .font(.galetCaption).foregroundStyle(Galet.danger)
+                Link("Ouvrir les Réglages",
+                     destination: URL(string: UIApplication.openSettingsURLString)!)
+                .font(.galetCaption)
+            } else if waitingForGPS {
+                // Attente de la position, ou erreur du GPS
+                if let error = location.lastError {
+                    Text(error)
+                        .font(.galetCaption).foregroundStyle(Galet.danger)
+                } else {
+                    Label("Recherche de votre position…", systemImage: "location.circle")
+                        .font(.galetCaption).foregroundStyle(Galet.inkMuted)
+                }
             }
         }
     }
@@ -152,6 +170,7 @@ struct PlacesView: View {
                         Marker(place.name, coordinate: place.coordinate).tint(Galet.accent)
                     }
                 }
+                .mapControls { MapCompass(); MapScaleView() }
                 .simultaneousGesture(
                     LongPressGesture(minimumDuration: 0.5)
                         .sequenced(before: DragGesture(minimumDistance: 0))

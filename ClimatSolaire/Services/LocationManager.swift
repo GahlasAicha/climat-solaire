@@ -15,6 +15,7 @@ import Observation
 final class LocationManager: NSObject, CLLocationManagerDelegate {
     private(set) var authorization: CLAuthorizationStatus = .notDetermined
     private(set) var lastLocation: CLLocation?
+    private(set) var lastError : String?
     private let manager = CLLocationManager()
     
     var isAuthorized: Bool { authorization == .authorizedWhenInUse || authorization == .authorizedAlways}
@@ -42,6 +43,9 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
         guard let loc = l.last else { return }
         MainActor.assumeIsolated { lastLocation = loc }
     }
-    nonisolated func locationManager(_ m: CLLocationManager, didFailWithError e: Error) {}
+    nonisolated func locationManager(_ m: CLLocationManager, didFailWithError e: Error) {
+        let message = e.localizedDescription
+        MainActor.assumeIsolated {lastError = message }
+    }
 
 }
