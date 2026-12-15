@@ -9,6 +9,9 @@
 import Foundation
 
 enum Constants {
+    // Jeu de données CRE (tarifs réglementés de l'électricité, option Base) sur data.gouv.fr
+    static let creResourceID = "c13d05e5-9e55-4d03-bf7e-042a2ade7e49"
+
     // Production solaire
     /// Ratio de performance : pertes onduleur, câbles, température, poussière.
     static let performanceRatio = 0.80
@@ -23,16 +26,13 @@ enum Constants {
     // Économie
     /// Prix moyen constaté en 2026 pour une installation résidentielle
     static let installationPricePerKWc = 2_500.0
-    /// À REMPLACER par la valeur de l'arrêté en vigueur (photovoltaique.info) + date.
-    static let feedInTariff = 0.04
+    /// Rachat du surplus : 1,1 c€/kWh, tarif unique EDF OA depuis l'arrêté du 1er juin 2026 (avant : 0,04 €/kWh).
+    static let feedInTariff = 0.011
     static let defaultSelfConsumption = 0.5
     static let defaultElectricityInflation = 0.02
     static let simulationYears = 30
     static let creReferencePowerKVA = 6
 
-    // Jeu de données CRE (tarifs réglementés de l'électricité, option Base) sur data.gouv.fr
-    static let creResourceID = "c13d05e5-9e55-4d03-bf7e-042a2ade7e49"
     // Réseau
     static let userAgent = "ClimatSolaire-M2Orleans/1.0 (https://github.com/GahlasAicha/climat-solaire.git)"
 }
-

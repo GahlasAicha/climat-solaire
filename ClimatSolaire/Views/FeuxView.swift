@@ -11,7 +11,7 @@ import MapKit
 struct FeuxView: View {
     @Environment(AppState.self) private var appState
     @State private var viewModel = FiresViewModel()
-    @State private var mapPosition : MapCameraPosition = .automatic // camera de ka carte , piloter par l'etat
+    @State private var mapPosition: MapCameraPosition = .automatic   // caméra de la carte, pilotée par l'état
     var onChoosePlace: () -> Void = {}
 
     /// Rayons proposés autour du lieu.
@@ -45,7 +45,7 @@ struct FeuxView: View {
             }
             .padding(GaletMetrics.screenPadding)
         }
-        .refreshable {await viewModel.load(for: appState.selectedPlace)}
+        .refreshable { await viewModel.load(for: appState.selectedPlace) }   // tirer pour rafraîchir (chap. 10)
         .task(id: appState.selectedPlace) {
             await viewModel.load(for: appState.selectedPlace)
         }
@@ -115,6 +115,7 @@ struct FeuxView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
         .padding(.trailing, 50)
+        .accessibilityElement(children: .combine)   // VoiceOver lit la carte en une phrase
         .overlay(alignment: .topTrailing) { ClaySphere.fire(52).padding(16) }
         .clay(Galet.fire, radius: GaletMetrics.heroRadius, elevation: 1.2)
     }
@@ -145,9 +146,11 @@ struct FeuxView: View {
                     Marker(place.name, coordinate: place.coordinate).tint(Galet.accent)
                 }
             }
-            .mapControls{MapCompass();MapScaleView()}
-            .onChange(of: box.apiString){
-                withAnimation(.smooth){mapPosition = .automatic }
+            .mapControls { MapCompass(); MapScaleView() }
+            .accessibilityLabel("Carte des détections")
+            // Nouvelle zone : on ne recrée pas la carte, on recadre la caméra sur tout son contenu (chap. 11.9)
+            .onChange(of: box.apiString) {
+                withAnimation(.smooth) { mapPosition = .automatic }
             }
             .frame(height: 280)
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))

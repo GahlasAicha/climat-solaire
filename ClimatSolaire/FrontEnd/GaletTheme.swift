@@ -81,18 +81,38 @@ enum Galet {
 }
 
 // typographie
-// on utilise sf Rounded (police systeme arrondie )
+// on utilise SF Rounded (police système arrondie)
 extension Font {
+    /// Police Galet. Jusqu'à 27 pt, on prend le style sémantique de taille la plus proche :
+    /// le texte grandit alors avec le réglage « Taille du texte » (Dynamic Type, annexe C).
+    /// Les gros chiffres décoratifs (28 pt et plus) gardent une taille fixe.
     static func galet(_ size: CGFloat, _ weight: Font.Weight = .bold) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+        guard size < 28 else { return .system(size: size, weight: weight, design: .rounded) }
+        return .system(textStyle(near: size), design: .rounded, weight: weight)
     }
 
-    static let galetHero     = galet(72, .black)  // le gros chiffre d'un écran
-    // polices ells grandissent avec un reglage automatique
+    /// Style sémantique dont la taille par défaut est la plus proche.
+    private static func textStyle(near size: CGFloat) -> Font.TextStyle {
+        switch size {
+        case ..<12: .caption2      // 11 pt
+        case ..<13: .caption       // 12 pt
+        case ..<15: .footnote      // 13 pt
+        case ..<16: .subheadline   // 15 pt
+        case ..<17: .callout       // 16 pt
+        case ..<19: .headline      // 17 pt
+        case ..<21: .title3        // 20 pt
+        case ..<25: .title2        // 22 pt
+        default:    .title         // 28 pt
+        }
+    }
+
+    static let galetHero     = galet(72, .black)  // le gros chiffre d'un écran (décoratif, taille fixe)
+
+    // Polices sémantiques : elles suivent le réglage « Taille du texte » (Dynamic Type, annexe C)
     static let galetTitle    = Font.system(.title,       design: .rounded, weight: .black)  // titre d'écran (28 pt par défaut)
-        static let galetHeadline = Font.system(.headline,    design: .rounded, weight: .heavy)  // 17 pt
-        static let galetBody     = Font.system(.subheadline, design: .rounded, weight: .bold)   // 15 pt
-        static let galetCaption  = Font.system(.caption,     design: .rounded, weight: .heavy) 
+    static let galetHeadline = Font.system(.headline,    design: .rounded, weight: .heavy)  // 17 pt
+    static let galetBody     = Font.system(.subheadline, design: .rounded, weight: .bold)   // 15 pt
+    static let galetCaption  = Font.system(.caption,     design: .rounded, weight: .heavy)  // 12 pt
 }
 
 // MARK: - Espacements et rayons
@@ -105,4 +125,3 @@ enum GaletMetrics {
     static let tileRadius: CGFloat    = 28
     static let minTouch: CGFloat      = 44   // taille minimale d'une zone tactile
 }
-

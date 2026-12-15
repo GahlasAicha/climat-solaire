@@ -48,6 +48,7 @@ struct BudgetView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
+        .accessibilityElement(children: .combine)   // VoiceOver lit la carte en une phrase
         .overlay(alignment: .topTrailing) { ClaySphere.coin(54).padding(16) }
         .clay(Galet.money, radius: GaletMetrics.heroRadius, elevation: 1.2)
     }
@@ -144,7 +145,7 @@ struct BudgetView: View {
             Text("Tarifs utilisés").font(.galetHeadline).foregroundStyle(Galet.ink)
             Text("""
                 • Électricité : \(fr(data.inputs.electricityPrice, digits: 4)) €/kWh, tarif bleu option Base 6 kVA, en vigueur depuis le \(frDate(data.tariffStart)) (CRE, data.gouv.fr).
-                • Rachat du surplus : \(fr(data.inputs.feedInTariff, digits: 2)) €/kWh (arrêté tarifaire, photovoltaique.info).
+                • Rachat du surplus : \(fr(data.inputs.feedInTariff, digits: 3)) €/kWh (tarif EDF OA, arrêté du 1er juin 2026).
                 • Production : \(fr(data.inputs.annualProductionKWh, digits: 0)) kWh/an (écran Soleil).
                 • Les panneaux perdent \(percent(data.inputs.annualDegradation)) de production par an ; simulation sur \(data.inputs.horizonYears) ans.
                 • Chaque kWh consommé fait économiser le prix du kWh ; chaque kWh injecté rapporte le tarif de rachat.

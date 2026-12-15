@@ -32,9 +32,7 @@ struct SoleilView: View {
             }
             .padding(GaletMetrics.screenPadding)
         }
-        .refreshable {
-            await viewModel.load (for: appState.selectedPlace)
-        }
+        .refreshable { await viewModel.load(for: appState.selectedPlace) }   // tirer pour rafraîchir (chap. 10)
         .cacheToast(isShown: viewModel.showCacheToast)
     }
 
@@ -50,27 +48,30 @@ struct SoleilView: View {
             HStack {
                 Button {
                     withAnimation {
-                        if isPower { vm.peakKWcInput = min(12, vm.peakKWcInput + 0.5) }
-                        else       { vm.surfaceInput = min(80, vm.surfaceInput + 1) }
+                        if isPower { vm.peakKWcInput = max(0.5, vm.peakKWcInput - 0.5) }
+                        else       { vm.surfaceInput = max(2, vm.surfaceInput - 1) }
                     }
                 } label: {
-                    Image(systemName: "plus").frame(width: 30, height: 30)
+                    Image(systemName: "minus").frame(width: 30, height: 30)
                 }
-                .buttonStyle(.clayAccent)
-                .accessibilityLabel("Augmenter")
+                .buttonStyle(ClayButtonStyle(radius: 27))
+                .accessibilityLabel("Diminuer")
+
                 Spacer()
                 VStack(spacing: 2) {
                     Text(isPower ? "\(fr(vm.peakKWcInput)) kWc" : "\(fr(vm.surfaceInput, digits: 0)) m²")
                         .font(.galet(30, .black)).foregroundStyle(Galet.ink)
-                        .contentTransition(.numericText())
+                        .contentTransition(.numericText())   // les chiffres défilent quand la valeur change
                     Text(isPower ? "puissance crête" : "≈ \(fr(vm.peakKWc)) kWc (rendement 20 %)")
                         .font(.galetCaption).foregroundStyle(Galet.inkMuted)
                 }
                 Spacer()
 
                 Button {
-                    if isPower { vm.peakKWcInput = min(12, vm.peakKWcInput + 0.5) }
-                    else       { vm.surfaceInput = min(80, vm.surfaceInput + 1) }
+                    withAnimation {
+                        if isPower { vm.peakKWcInput = min(12, vm.peakKWcInput + 0.5) }
+                        else       { vm.surfaceInput = min(80, vm.surfaceInput + 1) }
+                    }
                 } label: {
                     Image(systemName: "plus").frame(width: 30, height: 30)
                 }
@@ -96,6 +97,7 @@ struct SoleilView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
+        .accessibilityElement(children: .combine)   // VoiceOver lit la carte en une phrase
         .overlay(alignment: .topTrailing) { ClaySphere.sun(60).padding(16) }
         .clay(Galet.sun, radius: GaletMetrics.heroRadius, elevation: 1.2)
     }
@@ -109,6 +111,8 @@ struct SoleilView: View {
                         y: .value("kWh", m.kWh))
                     .foregroundStyle(Color(hex: "FBBF24").gradient)
                     .cornerRadius(6)
+                    .accessibilityLabel(monthNames[m.month - 1])
+                    .accessibilityValue("\(Int(m.kWh)) kilowattheures")
             }
             .frame(height: 200)
         }

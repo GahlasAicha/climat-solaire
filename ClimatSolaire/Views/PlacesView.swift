@@ -15,7 +15,7 @@ struct PlacesView: View {
     @State private var viewModel = PlacesViewModel()
     @State private var location = LocationManager()
     @State private var waitingForGPS = false
-    @FocusState private var searchFocused:Bool
+    @FocusState private var searchFocused: Bool   // vrai quand le clavier est ouvert sur le champ de recherche
     @State private var camera: MapCameraPosition = .region(
         MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 46.6, longitude: 2.4),
                            span: MKCoordinateSpan(latitudeDelta: 9, longitudeDelta: 9)))   // la France
@@ -35,7 +35,7 @@ struct PlacesView: View {
             .padding(GaletMetrics.screenPadding)
         }
         .background(Galet.background)
-        .scrollDismissesKeyboard(.interactively)
+        .scrollDismissesKeyboard(.interactively)   // faire défiler ferme le clavier
         .onAppear(perform: centerOnSelectedPlace)
         // Quand le GPS donne une position (après autorisation), on la choisit.
         .onChange(of: location.lastLocation) { _, newLocation in
@@ -144,7 +144,7 @@ struct PlacesView: View {
                     .font(.galetCaption).foregroundStyle(Galet.danger)
                 Link("Ouvrir les Réglages",
                      destination: URL(string: UIApplication.openSettingsURLString)!)
-                .font(.galetCaption)
+                    .font(.galetCaption)
             } else if waitingForGPS {
                 // Attente de la position, ou erreur du GPS
                 if let error = location.lastError {
@@ -171,6 +171,8 @@ struct PlacesView: View {
                     }
                 }
                 .mapControls { MapCompass(); MapScaleView() }
+                .accessibilityLabel("Carte")
+                .accessibilityHint("Appui long pour choisir ce point. Vous pouvez aussi chercher un lieu par son nom.")
                 .simultaneousGesture(
                     LongPressGesture(minimumDuration: 0.5)
                         .sequenced(before: DragGesture(minimumDistance: 0))
@@ -254,7 +256,7 @@ struct PlacesView: View {
     }
 }
 
-/// Coordonnée à la française 
+/// Coordonnée à la française
 private func fr(_ value: Double) -> String {
     value.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "fr_FR")))
 }

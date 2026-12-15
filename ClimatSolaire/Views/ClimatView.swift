@@ -31,9 +31,7 @@ struct ClimatView: View {
             }
             .padding(GaletMetrics.screenPadding)
         }
-        .refreshable {
-            await viewModel.load(for: appState.selectedPlace)
-        }
+        .refreshable { await viewModel.load(for: appState.selectedPlace) }   // tirer pour rafraîchir (chap. 10)
         .cacheToast(isShown: viewModel.showCacheToast)
         // Recharge automatiquement quand le lieu change
         .task(id: appState.selectedPlace) {
@@ -84,6 +82,7 @@ struct ClimatView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
+        .accessibilityElement(children: .combine)   // VoiceOver lit la carte en une phrase
         .overlay(alignment: .topTrailing) { ClaySphere.sun(56).padding(16) }
         .clay(Galet.heat, radius: GaletMetrics.heroRadius, elevation: 1.2)
     }
@@ -96,9 +95,12 @@ struct ClimatView: View {
             Chart(data.years) { y in
                 LineMark(x: .value("Année", y.year), y: .value("Température", y.value))
                     .foregroundStyle(Galet.inkMuted.opacity(0.35))
+                    .accessibilityHidden(true)                       // la ligne n'apporte rien de plus à VoiceOver
                 PointMark(x: .value("Année", y.year), y: .value("Température", y.value))
                     .foregroundStyle(by: .value("Température", y.value))
                     .symbolSize(60)
+                    .accessibilityLabel(String(y.year))             // « 1995 »
+                    .accessibilityValue("\(fr(y.value)) degrés")    // « 11,2 degrés »
             }
             .chartForegroundStyleScale(range: Gradient(colors: Galet.temperatureScale))
             .chartLegend(.hidden)

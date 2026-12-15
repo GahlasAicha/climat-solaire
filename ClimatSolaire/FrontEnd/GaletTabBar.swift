@@ -40,7 +40,8 @@ enum GaletTab: String, CaseIterable, Identifiable {
 
 struct GaletTabBar: View {
     @Binding var selection: GaletTab   // l'onglet affiché
-    @Namespace private var pastille 
+    @Namespace private var pastille
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion   // réglage « Réduire les animations »
 
     var body: some View {
         HStack(spacing: 0) {
@@ -48,7 +49,7 @@ struct GaletTabBar: View {
                 let isSelected = tab == selection
 
                 Button {
-                    withAnimation(.spring(duration: 0.3)) { selection = tab }
+                    withAnimation(reduceMotion ? nil : .spring(duration: 0.3)) { selection = tab }
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: tab.symbol)
@@ -73,12 +74,17 @@ struct GaletTabBar: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.title)
                 .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
+                // Très grande police : un appui long montre l'onglet en grand (comme la barre d'iOS)
+                .accessibilityShowsLargeContentViewer {
+                    Label(tab.title, systemImage: tab.symbol)
+                }
             }
         }
         .padding(.horizontal, 6)
         .frame(height: 76)
         .clay(radius: 38, elevation: 1.1)
         .padding(.horizontal, 16)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // la barre a une hauteur fixe : on limite la taille du texte
     }
 }
 
