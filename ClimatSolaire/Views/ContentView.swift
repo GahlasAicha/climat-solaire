@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(AppState.self) private var appState   // état partagé (lieu + favoris)
-    @State private var selectedTab: GaletTab = .climat  // onglet affiché
+    @SceneStorage("selectedTab") private var selectedTab: GaletTab = .climat  // onglet affiché, retrouvé au relancement
     @State private var showPlaces = false               // feuille « Lieux »
     @State private var solarVM: SolarViewModel
     @State private var budgetVM: BudgetViewModel
@@ -17,7 +17,7 @@ struct ContentView: View {
     /// Crée les view models partagés : Budget réutilise la production calculée par Soleil.
     init() {
         let solar = SolarViewModel(service: NASAPowerService(client: URLSessionClient()))
-        let cre = CREService(resourceID: "c13d05e5-9e55-4d03-bf7e-042a2ade7e49")  // CRE option Base (data.gouv.fr), à déplacer dans Constants
+        let cre = CREService(resourceID: Constants.creResourceID)  // tarifs CRE option Base (data.gouv.fr)
         _solarVM = State(initialValue: solar)
         _budgetVM = State(initialValue: BudgetViewModel(cre: cre, solar: solar))
     }
@@ -57,6 +57,7 @@ struct ContentView: View {
         // Feuille « Lieux et favoris » ouverte par ☰ ou par la puce du lieu
         .sheet(isPresented: $showPlaces) {
             PlacesView()
+                .presentationDragIndicator(.visible)   // poignée en haut de la feuille
         }
     }
 
@@ -82,4 +83,11 @@ struct ContentView: View {
 
 #Preview {
     ContentView().environment(AppState())
+}
+
+// Vérifie Dynamic Type : le texte doit grandir sans casser la mise en page (annexe C.5)
+#Preview("Grande police") {
+    ContentView()
+        .environment(AppState())
+        .environment(\.dynamicTypeSize, .accessibility2)
 }

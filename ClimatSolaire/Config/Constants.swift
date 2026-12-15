@@ -30,6 +30,8 @@ enum Constants {
     static let simulationYears = 30
     static let creReferencePowerKVA = 6
 
+    // Jeu de données CRE (tarifs réglementés de l'électricité, option Base) sur data.gouv.fr
+    static let creResourceID = "c13d05e5-9e55-4d03-bf7e-042a2ade7e49"
     // Réseau
     static let userAgent = "ClimatSolaire-M2Orleans/1.0 (https://github.com/GahlasAicha/climat-solaire.git)"
 }
