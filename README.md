@@ -1,6 +1,6 @@
 # Climat et énergie solaire
 
-Application iOS réalisée en SwiftUI pour le module Développement Nomade Natif (Master 2, Université d'Orléans).
+Application iOS réalisée en SwiftUI pour le module Développement Nomade Natif .
 
 Binôme : Aïcha GAHLAS (interface : écrans, view models, design) et Fatima AISSAT (back-end : services, calculs, tests).
 
