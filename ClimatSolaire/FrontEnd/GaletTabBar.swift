@@ -40,6 +40,7 @@ enum GaletTab: String, CaseIterable, Identifiable {
 
 struct GaletTabBar: View {
     @Binding var selection: GaletTab   // l'onglet affiché
+    @Namespace private var pastille 
 
     var body: some View {
         HStack(spacing: 0) {
@@ -58,6 +59,7 @@ struct GaletTabBar: View {
                                 if isSelected {
                                     Capsule()
                                         .fill(.galetAccent)
+                                        .matchedGeometryEffect(id: "pastille", in: pastille)
                                         .shadow(color: Galet.accent.opacity(0.4), radius: 5, x: 3, y: 5)
                                 }
                             }

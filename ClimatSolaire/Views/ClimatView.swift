@@ -31,6 +31,9 @@ struct ClimatView: View {
             }
             .padding(GaletMetrics.screenPadding)
         }
+        .refreshable {
+            await viewModel.load(for: appState.selectedPlace)
+        }
         .cacheToast(isShown: viewModel.showCacheToast)
         // Recharge automatiquement quand le lieu change
         .task(id: appState.selectedPlace) {
